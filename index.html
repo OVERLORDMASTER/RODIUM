@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063b3a">
+  <meta name="description" content="Catálogo de perfumes RODIUM. Encuentra tu fragancia y arma tu pedido por WhatsApp.">
+  <title>RODIUM · Catálogo de perfumes</title>
+  <link rel="icon" type="image/png" href="assets/rodium-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="RODIUM, volver al inicio">
+        <span class="brand-mark"><img src="assets/rodium-logo.png" alt="" width="72" height="72"></span>
+        <span class="brand-name">RODIUM</span>
+      </a>
+      <span class="header-note">Catálogo de perfumes</span>
+    </div>
+  </header>
+
+  <main id="catalogo" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="intro-kicker">Elige tu esencia</p>
+        <h1 id="page-title">Perfumes que dejan huella.</h1>
+        <p class="intro-copy">Explora el catálogo por nombre, marca o categoría. Cuando encuentres tus favoritos, arma tu pedido y envíalo por WhatsApp.</p>
+      </div>
+      <div class="catalog-stamp">
+        <img src="assets/rodium-logo.png" alt="Símbolo original de RODIUM" width="164" height="164">
+      </div>
+    </section>
+
+    <section class="catalog-tools" aria-label="Herramientas del catálogo">
+      <label class="search-field" for="search-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        <span class="sr-only">Buscar por nombre o marca</span>
+        <span class="search-prompt" aria-hidden="true">Buscar por nombre o marca</span>
+        <input id="search-input" type="search" aria-label="Buscar por nombre o marca" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="filter-row" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-button is-active" type="button" data-category="Todos" aria-pressed="true">Todos</button>
+        <button class="filter-button" type="button" data-category="Dama" aria-pressed="false">Dama</button>
+        <button class="filter-button" type="button" data-category="Caballero" aria-pressed="false">Caballero</button>
+        <button class="filter-button" type="button" data-category="Unisex" aria-pressed="false">Unisex</button>
+      </div>
+    </section>
+
+    <div class="catalog-heading">
+      <div>
+        <p class="eyebrow">Selección RODIUM</p>
+        <h2>Encuentra tu perfume</h2>
+      </div>
+      <span id="results-count" class="results-count" aria-live="polite">403 resultados</span>
+    </div>
+
+    <div id="product-list" class="catalog-results" aria-live="polite"></div>
+    <div id="empty-state" class="empty-state" hidden>
+      <span class="empty-glyph">—</span>
+      <h2>No encontramos ese perfume.</h2>
+      <p>Prueba con otro nombre, marca o cambia la categoría.</p>
+    </div>
+  </main>
+
+  <div class="cart-bar-wrap">
+    <button id="cart-toggle" class="cart-bar" type="button" aria-controls="cart-drawer" aria-expanded="false" aria-label="Abrir tu pedido">
+      <span class="cart-bar-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8.5h14l-1 10H6l-1-10Z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg>
+        <span id="cart-count" class="cart-count">0</span>
+      </span>
+      <span id="cart-label" class="cart-label">Tu pedido está vacío</span>
+      <span class="cart-bar-action">Ver pedido <span aria-hidden="true">→</span></span>
+    </button>
+  </div>
+  <span id="cart-status" class="sr-only" aria-live="polite"></span>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Tu pedido" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <div>
+        <p class="eyebrow">RODIUM</p>
+        <h2>Tu pedido</h2>
+      </div>
+      <button id="cart-close" class="icon-button close-button" type="button" aria-label="Cerrar pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary"><span>Total de unidades</span><strong id="cart-total">0 unidades</strong></div>
+      <a id="whatsapp-order" class="whatsapp-button is-disabled" href="#" target="_blank" rel="noopener" aria-disabled="true">
+        <span>Enviar pedido por WhatsApp</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5Z"></path><path d="M9 8.5c.2-.4.4-.4.7-.4h.5c.2.1.3.4.4.7l.4 1c.1.2 0 .4-.1.6l-.4.5c.5 1 1.2 1.6 2.2 2l.5-.5c.2-.2.4-.2.7-.1l1 .5c.3.1.4.3.3.6-.2.8-.8 1.1-1.5 1.1-2.2-.2-4.8-2.5-5.5-4.4-.2-.6-.1-1.1.3-1.6Z"></path></svg>
+      </a>
+      <p class="cart-footnote">Al enviar, el equipo de RODIUM confirmará disponibilidad y detalles.</p>
+    </div>
+  </aside>
+  <button id="cart-backdrop" class="cart-backdrop" type="button" aria-label="Cerrar pedido"></button>
+
+  <footer class="site-footer">
+    <span>RODIUM</span>
+    <span>Catálogo digital · Pedido por WhatsApp</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
