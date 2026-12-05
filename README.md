@@ -9,7 +9,7 @@ Catálogo estático de perfumes para RODIUM, construido con HTML, CSS y JavaScri
 - Buscador por nombre o marca.
 - Botón `+` junto a cada perfume.
 - Carrito flotante inferior con cantidades y eliminación.
-- Pedido por WhatsApp al número configurado `04264617572`.
+- Pedido por WhatsApp al número configurado `04245192867`.
 - Persistencia local del carrito en el navegador.
 
 ## Abrir localmente

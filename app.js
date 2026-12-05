@@ -1,6 +1,6 @@
 import { CATEGORIES, PRODUCTS } from './catalog.js';
 
-export const WHATSAPP_NUMBER = '584264617572';
+export const WHATSAPP_NUMBER = '584245192867';
 const CART_STORAGE_KEY = 'rodium-cart-v1';
 
 export const getNextFocusIndex = (activeIndex, length, backwards = false) => {
