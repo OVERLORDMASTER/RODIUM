@@ -80,7 +80,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
 
 .page-shell { padding: clamp(48px, 8vw, 94px) 0 150px; }
 .intro { padding-bottom: clamp(44px, 7vw, 80px); }
-.intro-kicker, .eyebrow { margin: 0 0 13px; color: var(--peach-400); font-size: .72rem; font-weight: 700; letter-spacing: .15em; line-height: 1.2; text-transform: uppercase; }
 .intro h1 { max-width: 700px; margin: 0; color: var(--cream); font-family: Manrope, Arial, sans-serif; font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 700; letter-spacing: -.07em; line-height: .98; }
 .intro-copy { max-width: 570px; margin: 22px 0 0; color: rgba(255, 248, 237, .68); font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.7; }
 .catalog-tools { display: grid; gap: 18px; padding: 22px; border: 1px solid var(--line-dark); border-radius: var(--radius-md); background: var(--petrol-900); }
@@ -97,7 +96,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
 
 .catalog-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: clamp(56px, 8vw, 92px) 0 22px; border-bottom: 1px solid var(--line-dark); }
 .catalog-heading h2 { margin: 0; font-family: Manrope, Arial, sans-serif; font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.05em; line-height: 1; }
-.catalog-heading .eyebrow { margin-bottom: 12px; }
 .results-count { color: rgba(255, 248, 237, .58); font-size: .86rem; white-space: nowrap; }
 
 .catalog-results { display: grid; gap: 52px; padding-top: 28px; }
@@ -132,7 +130,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
 .cart-drawer.is-open { transform: translateX(0); }
 .cart-drawer.is-open + .cart-backdrop { opacity: 1; pointer-events: auto; }
 .cart-drawer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.cart-drawer .eyebrow { color: var(--petrol-700); }
 .cart-drawer-header h2 { margin: 0; font-family: Manrope, Arial, sans-serif; font-size: 2.2rem; letter-spacing: -.06em; line-height: 1; }
 .close-button { border-color: rgba(18, 59, 58, .25); color: var(--ink); }
 .close-button:hover { color: var(--cream); background: var(--petrol-800); }
@@ -181,7 +178,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
   .header-note { display: none; }
   .cart-bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-left: 8px; }
   .cart-label { font-size: .78rem; }
-  .cart-bar-action { gap: 4px; padding: 10px 8px; font-size: .68rem; }
+  .cart-bar-action { gap: 4px; padding: 10px 8px; font-size: .75rem; }
   .cart-item { grid-template-columns: 1fr; gap: 10px; }
   .quantity-controls { justify-content: flex-start; }
 }
