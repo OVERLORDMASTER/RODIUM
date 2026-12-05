@@ -58,7 +58,7 @@ test('WhatsApp output includes recipient, category, product, and quantity', () =
   assert.match(message, /Dama/);
   assert.match(message, /Bombshell/);
   assert.match(message, /x2/);
-  assert.match(url, /^https:\/\/wa\.me\/584264017572\?text=/);
+  assert.match(url, /^https:\/\/wa\.me\/584264617572\?text=/);
   assert.match(decodeURIComponent(url.split('text=')[1]), /Bombshell/);
 });
 
