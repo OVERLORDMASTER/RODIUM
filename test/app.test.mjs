@@ -5,6 +5,7 @@ import {
   addToCart,
   buildWhatsAppMessage,
   buildWhatsAppUrl,
+  clearCart,
   filterProducts,
   getNextFocusIndex,
   normalizeSearchText,
@@ -48,6 +49,10 @@ test('quantity updates and removing an item keep cart state predictable', () => 
   assert.deepEqual(setCartQuantity(cart, product.id, 3), { [product.id]: 3 });
   assert.deepEqual(setCartQuantity(cart, product.id, 0), {});
   assert.deepEqual(removeFromCart(cart, product.id), {});
+});
+
+test('clearing the cart returns an empty cart', () => {
+  assert.deepEqual(clearCart({ perfume: 2 }), {});
 });
 
 test('WhatsApp output includes recipient, category, product, and quantity', () => {

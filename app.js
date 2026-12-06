@@ -50,6 +50,8 @@ export const removeFromCart = (cart, productId) => {
   return nextCart;
 };
 
+export const clearCart = () => ({});
+
 export const buildWhatsAppMessage = (cart, products) => {
   const items = products.filter((product) => Number(cart[product.id]) > 0);
   if (!items.length) return 'Hola RODIUM, quiero consultar el catálogo de perfumes.';
@@ -167,6 +169,7 @@ const init = () => {
   const cartLabel = document.querySelector('#cart-label');
   const cartTotal = document.querySelector('#cart-total');
   const whatsappOrder = document.querySelector('#whatsapp-order');
+  const clearCartButton = document.querySelector('#clear-cart');
   const cartStatus = document.querySelector('#cart-status');
 
   let activeCategory = 'Todos';
@@ -206,6 +209,7 @@ const init = () => {
     whatsappOrder.href = buildWhatsAppUrl(buildWhatsAppMessage(cart, PRODUCTS));
     whatsappOrder.classList.toggle('is-disabled', productEntries.length === 0);
     whatsappOrder.setAttribute('aria-disabled', String(productEntries.length === 0));
+    clearCartButton.disabled = productEntries.length === 0;
     cartTotal.textContent = `${quantity} ${quantity === 1 ? 'unidad' : 'unidades'}`;
     cartItems.replaceChildren();
 
@@ -325,6 +329,10 @@ const init = () => {
   cartToggle.addEventListener('click', () => setDrawer(true));
   cartClose.addEventListener('click', () => setDrawer(false));
   cartBackdrop.addEventListener('click', () => setDrawer(false));
+  clearCartButton.addEventListener('click', () => {
+    changeCart(clearCart());
+    cartClose.focus();
+  });
   document.addEventListener('keydown', (event) => {
     const drawerIsOpen = cartDrawer.classList.contains('is-open');
     if (drawerIsOpen && event.key === 'Tab') {
