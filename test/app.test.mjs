@@ -7,6 +7,7 @@ import {
   buildWhatsAppUrl,
   clearCart,
   filterProducts,
+  groupProductsByBrand,
   getNextFocusIndex,
   normalizeSearchText,
   removeFromCart,
@@ -31,6 +32,19 @@ test('filters by perfume name, brand, and category', () => {
   const allDama = filterProducts(PRODUCTS, '', 'Dama');
   assert.ok(allDama.length > 0);
   assert.ok(allDama.every((product) => product.category === 'Dama'));
+});
+
+test('groups visible perfumes by brand in alphabetical order', () => {
+  const groups = groupProductsByBrand([
+    { id: '1', name: 'Eros', brand: 'Versace', category: 'Caballero' },
+    { id: '2', name: 'Chance', brand: 'Chanel', category: 'Dama' },
+    { id: '3', name: 'Dylan Blue', brand: 'Versace', category: 'Caballero' },
+  ]);
+
+  assert.deepEqual(groups.map(({ brand, products }) => [brand, products.map((product) => product.id)]), [
+    ['Chanel', ['2']],
+    ['Versace', ['1', '3']],
+  ]);
 });
 
 test('adding the same product increments its cart quantity', () => {

@@ -6,6 +6,7 @@ Catálogo estático de perfumes para RODIUM, construido con HTML, CSS y JavaScri
 
 - 403 perfumes consolidados desde los dos catálogos entregados.
 - Categorías Dama, Caballero y Unisex.
+- Perfumes agrupados por marca dentro de cada categoría.
 - Buscador por nombre o marca.
 - Botón `+` junto a cada perfume.
 - Carrito flotante inferior con cantidades y eliminación.

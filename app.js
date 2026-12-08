@@ -28,6 +28,19 @@ export const filterProducts = (products, query = '', category = 'Todos') => {
   });
 };
 
+export const groupProductsByBrand = (products) => {
+  const groups = new Map();
+  products.forEach((product) => {
+    const brand = product.brand || 'Sin marca indicada';
+    if (!groups.has(brand)) groups.set(brand, []);
+    groups.get(brand).push(product);
+  });
+
+  return [...groups.entries()]
+    .sort(([brandA], [brandB]) => normalizeSearchText(brandA).localeCompare(normalizeSearchText(brandB)))
+    .map(([brand, items]) => ({ brand, products: items }));
+};
+
 export const addToCart = (cart, productId) => ({
   ...cart,
   [productId]: (Number(cart[productId]) || 0) + 1,
@@ -132,6 +145,25 @@ const createProductRow = (product) => {
   return item;
 };
 
+const createBrandGroup = (brand, products) => {
+  const group = document.createElement('div');
+  group.className = 'brand-group';
+
+  const heading = document.createElement('div');
+  heading.className = 'brand-heading';
+  const title = document.createElement('h3');
+  title.textContent = brand;
+  const count = document.createElement('span');
+  count.textContent = `${products.length} ${products.length === 1 ? 'perfume' : 'perfumes'}`;
+  heading.append(title, count);
+
+  const list = document.createElement('ul');
+  list.className = 'product-list';
+  products.forEach((product) => list.appendChild(createProductRow(product)));
+  group.append(heading, list);
+  return group;
+};
+
 const createCategorySection = (category, products) => {
   const section = document.createElement('section');
   section.className = 'catalog-section';
@@ -145,10 +177,10 @@ const createCategorySection = (category, products) => {
   count.textContent = `${products.length} ${products.length === 1 ? 'perfume' : 'perfumes'}`;
   heading.append(title, count);
 
-  const list = document.createElement('ul');
-  list.className = 'product-list';
-  products.forEach((product) => list.appendChild(createProductRow(product)));
-  section.append(heading, list);
+  section.append(heading);
+  groupProductsByBrand(products).forEach(({ brand, products: brandProducts }) => {
+    section.appendChild(createBrandGroup(brand, brandProducts));
+  });
   return section;
 };
 
